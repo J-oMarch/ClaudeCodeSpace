@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,64 +7,298 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <span class="loader-text">LOADING</span>
+    </div>
+  </div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" aria-label="Toggle theme">
+    <span class="theme-icon">🌙</span>
+  </button>
+
+  <!-- Header -->
   <header>
     <nav>
-      <div class="logo">Demo</div>
+      <div class="logo">
+        <span class="logo-bracket">{</span>
+        <span class="logo-text">D</span>
+        <span class="logo-bracket">}</span>
+      </div>
       <ul>
         <li><a href="#home" class="active">首页</a></li>
+        <li><a href="#stats">数据</a></li>
         <li><a href="#features">特性</a></li>
-        <li><a href="#about">关于</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#timeline">历程</a></li>
         <li><a href="#contact">联系</a></li>
       </ul>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
   </header>
 
   <main>
+    <!-- Hero -->
     <section id="home" class="hero">
-      <h1>欢迎来到静态网页演示</h1>
-      <p>一个简洁优雅的单页展示，使用纯 HTML + CSS 构建</p>
-      <a href="#features" class="btn">了解更多</a>
+      <div class="hero-content">
+        <p class="hero-greeting reveal">你好，我是</p>
+        <h1 class="hero-title">
+          <span class="typing-text"></span>
+          <span class="typing-cursor">|</span>
+        </h1>
+        <p class="hero-desc reveal">专注于构建高性能、高颜值的 Web 体验</p>
+        <div class="hero-btns reveal">
+          <a href="#features" class="btn btn-primary">探索特性</a>
+          <a href="#contact" class="btn btn-outline">联系我</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <span>向下滚动</span>
+      </div>
     </section>
 
-    <section id="features" class="features">
-      <h2>核心特性</h2>
-      <div class="card-grid">
-        <div class="card">
-          <div class="card-icon">🚀</div>
-          <h3>极速加载</h3>
-          <p>零依赖，纯静态文件，秒级加载体验</p>
+    <!-- Stats -->
+    <section id="stats" class="stats">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="99">0</div>
+          <div class="stat-unit">%</div>
+          <div class="stat-label">性能评分</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--w:99%"></div></div>
         </div>
-        <div class="card">
-          <div class="card-icon">📱</div>
-          <h3>响应式设计</h3>
-          <p>自适应各种屏幕尺寸，移动端完美呈现</p>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-unit">KB</div>
+          <div class="stat-label">总体积</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--w:3%"></div></div>
         </div>
-        <div class="card">
-          <div class="card-icon">🎨</div>
-          <h3>现代 UI</h3>
-          <p>简洁美观的界面设计，注重用户体验</p>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="0">0</div>
+          <div class="stat-unit">个</div>
+          <div class="stat-label">外部依赖</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--w:0%"></div></div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-unit">ms</div>
+          <div class="stat-label">加载时间</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="--w:10%"></div></div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="about">
-      <h2>关于本项目</h2>
-      <p>这是一个用于展示静态网页的演示项目，展示了如何使用现代 CSS 技术（Grid、Flexbox、CSS 变量等）构建美观且响应式的页面。</p>
+    <!-- Features -->
+    <section id="features" class="features">
+      <h2 class="section-title reveal">核心特性</h2>
+      <p class="section-subtitle reveal">每一个细节都经过精心打磨</p>
+      <div class="card-grid">
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">🚀</div>
+          <h3>极速加载</h3>
+          <p>零依赖纯静态文件，首屏加载 &lt; 100ms，Lighthouse 满分潜力</p>
+          <div class="card-tags">
+            <span>性能</span><span>零依赖</span>
+          </div>
+        </div>
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">🎨</div>
+          <h3>视觉设计</h3>
+          <p>霓虹发光、玻璃拟态、流体渐变，暗黑与亮色双主题自由切换</p>
+          <div class="card-tags">
+            <span>CSS 变量</span><span>双主题</span>
+          </div>
+        </div>
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">⚡</div>
+          <h3>交互动效</h3>
+          <p>粒子背景、打字机效果、3D 卡片悬浮、滚动揭示动画</p>
+          <div class="card-tags">
+            <span>Canvas</span><span>Observer</span>
+          </div>
+        </div>
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">📱</div>
+          <h3>响应式布局</h3>
+          <p>Clamp 流体排版 + Grid 自适应，从手机到 4K 完美呈现</p>
+          <div class="card-tags">
+            <span>Grid</span><span>Flexbox</span>
+          </div>
+        </div>
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">🖱️</div>
+          <h3>自定义光标</h3>
+          <p>个性化光标跟随效果，带拖尾粒子轨迹，桌面端沉浸体验</p>
+          <div class="card-tags">
+            <span>Pointer</span><span>Trail</span>
+          </div>
+        </div>
+        <div class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card-icon">🔔</div>
+          <h3>Toast 通知</h3>
+          <p>优雅的弹出式通知系统，支持多种类型，自动消失</p>
+          <div class="card-tags">
+            <span>Animation</span><span>UX</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- Skills -->
+    <section id="skills" class="skills">
+      <h2 class="section-title reveal">技术栈</h2>
+      <p class="section-subtitle reveal">用到的每一行技术</p>
+      <div class="skills-grid">
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>HTML5 语义化</span>
+            <span>95%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>CSS3 高级特性</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>JavaScript ES6+</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>Canvas 动画</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>响应式设计</span>
+            <span>92%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-header">
+            <span>性能优化</span>
+            <span>88%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="timeline-section">
+      <h2 class="section-title reveal">发展历程</h2>
+      <p class="section-subtitle reveal">从零到一的每一步</p>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item left reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026.01</span>
+            <h3>项目启动</h3>
+            <p>确定技术方案，搭建项目骨架，完成基础布局</p>
+          </div>
+        </div>
+        <div class="timeline-item right reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026.02</span>
+            <h3>视觉升级</h3>
+            <p>引入霓虹发光、玻璃拟态、粒子背景等高级视觉效果</p>
+          </div>
+        </div>
+        <div class="timeline-item left reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026.03</span>
+            <h3>交互进化</h3>
+            <p>实现 3D 卡片悬浮、打字机效果、自定义光标等复杂交互</p>
+          </div>
+        </div>
+        <div class="timeline-item right reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2026.04</span>
+            <h3>体验打磨</h3>
+            <p>性能优化、主题切换、Toast 通知、滚动动画全面完善</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact" class="contact">
-      <h2>联系我们</h2>
-      <form id="contact-form">
-        <input type="text" placeholder="你的名字" required>
-        <input type="email" placeholder="你的邮箱" required>
-        <textarea placeholder="留言内容" rows="4" required></textarea>
-        <button type="submit" class="btn">发送</button>
+      <h2 class="section-title reveal">联系我</h2>
+      <p class="section-subtitle reveal">有想法？聊聊吧</p>
+      <form id="contact-form" class="reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">你的名字</label>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label for="email">你的邮箱</label>
+            <div class="form-line"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="4" placeholder=" " required></textarea>
+          <label for="message">留言内容</label>
+          <div class="form-line"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit">
+          <span>发送消息</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+        </button>
       </form>
     </section>
   </main>
 
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 15L12 9L6 15"/>
+    </svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
   <footer>
-    <p>&copy; 2026 Static Page Demo. Built with ❤️</p>
+    <p>&copy; 2026 Static Page Demo &mdash; Built with <span class="neon-heart">&hearts;</span> by Claude Code</p>
   </footer>
 
   <script src="script.js"></script>
